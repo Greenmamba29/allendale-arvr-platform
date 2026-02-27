@@ -131,7 +131,7 @@ function PulseNode({ status, index }: { status: string; index: number }) {
   );
 }
 
-function AnimatedLine({ status, nextStatus }: { status: string; nextStatus: string }) {
+function AnimatedLine({ status }: { status: string }) {
   const isActive = status === 'completed' || status === 'active';
   const color = status === 'completed' ? 'from-accent-500/60 to-accent-500/30' : 'from-primary-500/40 to-dark-700/20';
 
@@ -195,7 +195,7 @@ export default function RoadmapSection() {
               <div key={phase.quarter} className="flex items-center flex-1">
                 <PulseNode status={phase.status} index={i} />
                 {i < phases.length - 1 && (
-                  <AnimatedLine status={phase.status} nextStatus={phases[i + 1].status} />
+                  <AnimatedLine status={phase.status} />
                 )}
               </div>
             ))}

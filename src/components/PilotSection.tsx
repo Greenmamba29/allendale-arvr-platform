@@ -97,6 +97,7 @@ export default function PilotSection() {
                 </label>
                 <select
                   id="usecase"
+                  required
                   className="w-full px-4 py-3 bg-dark-800/50 border border-dark-700/50 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/40 focus:border-primary-500/40 transition-all appearance-none"
                 >
                   <option value="">Select a use case</option>

@@ -7,7 +7,6 @@ import {
   useVideoConfig,
   interpolate,
   spring,
-  Easing,
 } from 'remotion';
 
 interface RoadmapPhase {

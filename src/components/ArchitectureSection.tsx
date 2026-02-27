@@ -84,8 +84,8 @@ export default function ArchitectureSection() {
             {/* Right: Data Flow */}
             <div>
               <h3 className="text-lg font-semibold text-white mb-6">Dual-Modality Data Flow</h3>
-              <div className="code-block text-xs sm:text-sm">
-                <pre className="text-dark-300">
+              <div className="code-block text-xs sm:text-sm" role="img" aria-label="Architecture diagram showing data flow from Application Layer through AR and VR apps, unified scene graph, rendering pipeline, GrahmOS Rust kernel, down to the hardware and M2M layer">
+                <pre className="text-dark-300" aria-hidden="true">
                   <code>{`┌──────────────────────────────┐
 │     Application Layer        │
 │  ┌─────────┐  ┌───────────┐  │

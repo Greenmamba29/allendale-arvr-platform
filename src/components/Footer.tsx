@@ -18,6 +18,7 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <button
               onClick={scrollToTop}
+              aria-label="Go to top"
               className="flex items-center gap-2 group mb-4"
             >
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-primary-500/25">

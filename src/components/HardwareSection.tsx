@@ -69,26 +69,31 @@ export default function HardwareSection() {
           {/* Desktop Diagram */}
           <div className="hidden md:block relative" style={{ height: '340px' }}>
             {/* Connection Lines SVG */}
-            <svg className="absolute inset-0 w-full h-full" style={{ zIndex: 0 }}>
+            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ zIndex: 0 }}>
               {connections.map(([from, to], i) => {
                 const fromNode = m2mNodes.find(n => n.id === from)!;
                 const toNode = m2mNodes.find(n => n.id === to)!;
+                const x1 = fromNode.x + 5;
+                const y1 = fromNode.y + 15;
+                const x2 = toNode.x + 5;
+                const y2 = toNode.y + 15;
                 return (
                   <g key={`${from}-${to}`}>
                     <line
-                      x1={`${fromNode.x + 5}%`}
-                      y1={`${fromNode.y + 15}%`}
-                      x2={`${toNode.x + 5}%`}
-                      y2={`${toNode.y + 15}%`}
+                      x1={x1}
+                      y1={y1}
+                      x2={x2}
+                      y2={y2}
                       stroke="rgba(51, 136, 255, 0.15)"
-                      strokeWidth="1.5"
+                      strokeWidth="0.3"
+                      vectorEffect="non-scaling-stroke"
                     />
                     {/* Animated data packet */}
-                    <circle r="3" fill="rgba(51, 136, 255, 0.6)">
+                    <circle r="0.8" fill="rgba(51, 136, 255, 0.6)">
                       <animateMotion
                         dur={`${2 + i * 0.3}s`}
                         repeatCount="indefinite"
-                        path={`M${fromNode.x + 5},${fromNode.y + 15} L${toNode.x + 5},${toNode.y + 15}`}
+                        path={`M${x1},${y1} L${x2},${y2}`}
                       />
                     </circle>
                   </g>
