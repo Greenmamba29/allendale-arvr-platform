@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrahmOS — Allendale AR/VR Platform Technical Brief</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #1a1a2e;
+      line-height: 1.7;
+      background: #ffffff;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+
+    @media print {
+      body { padding: 40px 30px; font-size: 11pt; }
+      .no-print { display: none; }
+      h1, h2, h3 { page-break-after: avoid; }
+      table, pre { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 30px 20px; }
+      h1 { font-size: 1.8rem; }
+      table { font-size: 0.8rem; }
+    }
+
+    /* Header */
+    .doc-header {
+      border-bottom: 3px solid #1a6af5;
+      padding-bottom: 30px;
+      margin-bottom: 40px;
+    }
+
+    .doc-header .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .doc-header .brand .logo {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, #1a6af5, #22c55e);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 24px;
+    }
+
+    .doc-header .brand-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1a1a2e;
+    }
+
+    .doc-header .brand-name span { color: #1a6af5; }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #0f1117;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #535e78;
+      font-weight: 400;
+    }
+
+    .meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.85rem;
+      color: #687591;
+    }
+
+    .meta strong { color: #1a1a2e; }
+
+    /* Headings */
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0f1117;
+      margin: 40px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin: 28px 0 12px;
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #444d62;
+      margin: 20px 0 8px;
+    }
+
+    p { margin-bottom: 14px; color: #3b4253; }
+
+    ul, ol { margin-bottom: 14px; padding-left: 24px; }
+    li { margin-bottom: 6px; color: #3b4253; }
+
+    /* Code */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      color: #1a6af5;
+    }
+
+    pre {
+      background: #0f1117;
+      color: #b1b8c9;
+      padding: 20px 24px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #1a1a2e;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td { color: #3b4253; }
+
+    /* Callouts */
+    .callout {
+      background: #eef7ff;
+      border-left: 4px solid #1a6af5;
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 20px;
+    }
+
+    .callout.green {
+      background: #f0fdf4;
+      border-left-color: #22c55e;
+    }
+
+    .callout strong { display: block; margin-bottom: 4px; color: #0f1117; }
+
+    /* Diagram blocks */
+    .diagram {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .diagram pre {
+      background: transparent;
+      color: #3b4253;
+      text-align: left;
+      display: inline-block;
+      margin: 0;
+    }
+
+    /* TOC */
+    .toc {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 24px 30px;
+      margin-bottom: 40px;
+    }
+
+    .toc h3 { margin-top: 0; }
+
+    .toc ol { counter-reset: toc; list-style: none; padding-left: 0; }
+
+    .toc ol li {
+      counter-increment: toc;
+      padding: 4px 0;
+    }
+
+    .toc ol li::before {
+      content: counter(toc) ".";
+      font-weight: 600;
+      color: #1a6af5;
+      margin-right: 8px;
+    }
+
+    .toc a {
+      color: #3b4253;
+      text-decoration: none;
+    }
+
+    .toc a:hover { color: #1a6af5; }
+
+    .page-break { page-break-before: always; }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.8rem;
+      color: #687591;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="brand">
+    <div class="logo">G</div>
+    <div class="brand-name">Grahm<span>OS</span></div>
+  </div>
+  <h1>Allendale AR/VR Platform<br />Technical Brief</h1>
+  <p class="subtitle">Comprehensive system architecture, hardware integration, and deployment specification for the GrahmOS-powered dual-modality spatial computing platform.</p>
+  <div class="meta">
+    <span><strong>Version:</strong> 1.0</span>
+    <span><strong>Classification:</strong> Confidential</span>
+    <span><strong>Date:</strong> February 2026</span>
+    <span><strong>Contact:</strong> support@GrahmOS.com</span>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h3>Table of Contents</h3>
+  <ol>
+    <li><a href="#s1">Executive Summary</a></li>
+    <li><a href="#s2">Platform Overview</a></li>
+    <li><a href="#s3">System Architecture</a></li>
+    <li><a href="#s4">Dual-Modality Rendering Engine</a></li>
+    <li><a href="#s5">GrahmOS Rust Kernel</a></li>
+    <li><a href="#s6">Machine-to-Machine (M2M) Communication</a></li>
+    <li><a href="#s7">Hardware Abstraction Layer</a></li>
+    <li><a href="#s8">Sensor Fusion Pipeline</a></li>
+    <li><a href="#s9">Security Architecture</a></li>
+    <li><a href="#s10">Scene Graph SDK</a></li>
+    <li><a href="#s11">Performance Specifications</a></li>
+    <li><a href="#s12">Deployment Architecture</a></li>
+    <li><a href="#s13">Development Roadmap</a></li>
+    <li><a href="#s14">Enterprise Pilot Program</a></li>
+    <li><a href="#s15">Appendices</a></li>
+  </ol>
+</div>
+
+<!-- 1. EXECUTIVE SUMMARY -->
+<h2 id="s1">1. Executive Summary</h2>
+<p>The Allendale AR/VR Platform, powered by GrahmOS, represents a ground-up reimagining of how immersive computing systems are built, deployed, and scaled. Rather than layering augmented and virtual reality capabilities on top of general-purpose operating systems, GrahmOS provides a purpose-built runtime where every component — from the kernel scheduler to the rendering pipeline — is optimized for spatial computing workloads.</p>
+
+<p>Key differentiators include:</p>
+<ul>
+  <li><strong>Dual-Modality Architecture:</strong> A unified codebase and scene graph serving both AR overlay and full VR immersion, with hot-switching between modes and zero state teardown.</li>
+  <li><strong>Rust-Based M2M Communication:</strong> Hardware subsystems communicate through typed, zero-copy message channels implemented in Rust, delivering deterministic sub-2ms node-to-node latency.</li>
+  <li><strong>Hardware-Level Integration:</strong> Direct DMA I/O, custom interrupt handlers, and sensor fusion pipelines that bypass OS overhead for microsecond-class response times.</li>
+  <li><strong>Enterprise-Grade Security:</strong> HSM integration, signed firmware, encrypted telemetry, and tamper-evident audit logging for regulated deployment environments.</li>
+  <li><strong>Developer-First SDK:</strong> Declarative scene composition, cross-platform asset pipeline, and comprehensive APIs for building spatial applications.</li>
+</ul>
+
+<div class="callout">
+  <strong>Target Deployment</strong>
+  GrahmOS is designed for enterprise environments requiring high-fidelity spatial computing: industrial training and simulation, remote operations, collaborative design review, and spatial data visualization.
+</div>
+
+<!-- 2. PLATFORM OVERVIEW -->
+<h2 id="s2">2. Platform Overview</h2>
+<p>The Allendale platform consists of three integrated subsystems that together provide a complete spatial computing stack:</p>
+
+<h3>2.1 GrahmOS Runtime</h3>
+<p>The core operating system kernel, written entirely in Rust, provides real-time task scheduling, memory management, and hardware abstraction. The runtime is designed for deterministic performance — no garbage collection pauses, no unbounded allocation, and guaranteed interrupt response times.</p>
+
+<h3>2.2 Dual-Modality Engine</h3>
+<p>A unified rendering and interaction engine that supports both augmented reality (camera pass-through with spatial anchored overlays) and virtual reality (full environment immersion with 6DoF tracking). Applications written against the Scene Graph SDK automatically work in both modes without code changes.</p>
+
+<h3>2.3 M2M Hardware Mesh</h3>
+<p>The machine-to-machine communication layer connects all hardware subsystems — sensors, compute units, render nodes, and display drivers — through a decentralized mesh network. Each node runs an independent Rust runtime with typed message channels, enabling zero-copy data transfer and automatic failover.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Language</th>
+      <th>Function</th>
+      <th>Latency Target</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>GrahmOS Kernel</td><td>Rust</td><td>Task scheduling, memory management</td><td>&lt;100μs context switch</td></tr>
+    <tr><td>Scene Graph</td><td>Rust + WGSL</td><td>Spatial state, physics, anchors</td><td>&lt;500μs update cycle</td></tr>
+    <tr><td>AR Renderer</td><td>Rust + Vulkan</td><td>Pass-through overlay composition</td><td>&lt;8ms frame time</td></tr>
+    <tr><td>VR Renderer</td><td>Rust + Vulkan</td><td>Full-scene immersive rendering</td><td>&lt;8ms frame time</td></tr>
+    <tr><td>M2M Mesh</td><td>Rust</td><td>Node communication, telemetry</td><td>&lt;1.8ms round trip</td></tr>
+    <tr><td>Sensor Fusion</td><td>Rust</td><td>IMU + LiDAR + camera fusion</td><td>&lt;2ms pipeline</td></tr>
+    <tr><td>DMA I/O Bus</td><td>Rust (unsafe)</td><td>Zero-copy hardware transfer</td><td>&lt;50ns interrupt</td></tr>
+    <tr><td>Security Module</td><td>Rust</td><td>HSM, encryption, audit</td><td>&lt;1ms signing op</td></tr>
+  </tbody>
+</table>
+
+<!-- 3. SYSTEM ARCHITECTURE -->
+<h2 id="s3">3. System Architecture</h2>
+
+<h3>3.1 Layer Stack</h3>
+<p>GrahmOS employs a strict layered architecture where each layer communicates only with its adjacent layers through well-defined interfaces. This enforces separation of concerns and enables independent testing and verification of each layer.</p>
+
+<div class="diagram">
+<pre><code>
+┌─────────────────────────────────────────────────────────┐
+│  L5  APPLICATION LAYER                                  │
+│      Spatial apps • Scene SDK • Developer APIs          │
+├─────────────────────────────────────────────────────────┤
+│  L4  RENDERING ENGINE                                   │
+│      AR overlay pipeline │ VR immersion pipeline        │
+│      Foveated rendering • Adaptive quality scaling      │
+├─────────────────────────────────────────────────────────┤
+│  L3  SCENE GRAPH RUNTIME                                │
+│      Shared world state • Physics engine                │
+│      Spatial anchors • Occlusion management             │
+├─────────────────────────────────────────────────────────┤
+│  L2  GrahmOS KERNEL                                     │
+│      Rust runtime • Real-time scheduler                 │
+│      Memory manager • Capability system                 │
+├─────────────────────────────────────────────────────────┤
+│  L1  HARDWARE ABSTRACTION LAYER                         │
+│      Sensor fusion • DMA I/O bus                        │
+│      Secure enclave • Power management                  │
+├─────────────────────────────────────────────────────────┤
+│  L0  M2M COMMUNICATION                                  │
+│      Rust node mesh • Zero-copy IPC                     │
+│      Telemetry bus • Heartbeat protocol                 │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+</div>
+
+<h3>3.2 Data Flow Architecture</h3>
+<p>Data flows through the system in a pipeline architecture optimized for minimal copy operations. Sensor data enters at L0 via DMA transfers, is fused at L1, processed through the scene graph at L3, and rendered at L4 — all within a single frame budget of 8.33ms (120Hz target).</p>
+
+<pre><code>// System data flow — single frame pipeline
+Sensor Input (L0)     →  DMA ring buffer (zero-copy)
+  ↓
+Sensor Fusion (L1)    →  Kalman filter + temporal alignment
+  ↓
+Scene Update (L3)     →  Spatial anchor registration + physics step
+  ↓
+Render Submit (L4)    →  Command buffer generation (Vulkan)
+  ↓
+Display Output (L1)   →  Scanout to AR/VR display hardware
+  ↓
+Telemetry (L0)        →  Frame timing + thermal + performance metrics
+</code></pre>
+
+<h3>3.3 Inter-Layer Communication</h3>
+<p>All inter-layer communication uses typed message channels implemented as lock-free ring buffers in shared memory. This provides:</p>
+<ul>
+  <li>Zero-copy semantics — data is written once and read in place</li>
+  <li>Bounded latency — no dynamic allocation in the critical path</li>
+  <li>Type safety — Rust's type system enforces message format at compile time</li>
+  <li>Backpressure — bounded buffers prevent any single layer from overwhelming downstream consumers</li>
+</ul>
+
+<!-- 4. DUAL-MODALITY RENDERING ENGINE -->
+<h2 id="s4">4. Dual-Modality Rendering Engine</h2>
+
+<h3>4.1 Architecture Rationale</h3>
+<p>Traditional AR and VR systems maintain separate rendering pipelines, resulting in duplicated code, inconsistent behavior, and the inability to share scene state between modes. GrahmOS introduces a unified dual-modality engine where both AR and VR share a common scene graph, physics engine, and interaction model.</p>
+
+<h3>4.2 AR Mode: Pass-Through Overlay</h3>
+<p>In AR mode, the rendering engine composites virtual objects onto a real-time camera feed from the device's pass-through cameras. Key capabilities include:</p>
+<ul>
+  <li><strong>Spatial Anchoring:</strong> Virtual objects are locked to physical-world coordinates using simultaneous localization and mapping (SLAM).</li>
+  <li><strong>Real-World Occlusion:</strong> Depth estimation from stereo cameras or LiDAR enables virtual objects to be correctly occluded by physical objects.</li>
+  <li><strong>Lighting Estimation:</strong> Environmental lighting is sampled and applied to virtual objects for physically consistent rendering.</li>
+  <li><strong>Adaptive Transparency:</strong> Overlay opacity adjusts dynamically based on ambient light conditions and content priority.</li>
+</ul>
+
+<h3>4.3 VR Mode: Full Immersion</h3>
+<p>In VR mode, the engine renders a complete synthetic environment with 6DoF (six degrees of freedom) head tracking and hand tracking. Key capabilities include:</p>
+<ul>
+  <li><strong>Foveated Rendering:</strong> Eye-tracking data drives variable-rate shading, rendering full resolution only where the user is looking to reduce GPU load by up to 60%.</li>
+  <li><strong>Adaptive Quality Scaling:</strong> Dynamic resolution scaling and level-of-detail management maintain the target frame rate under varying scene complexity.</li>
+  <li><strong>Reprojection:</strong> Asynchronous time warp and space warp compensate for missed frames, maintaining perceived smoothness.</li>
+  <li><strong>Guardian System:</strong> Physical boundary visualization prevents users from colliding with real-world objects.</li>
+</ul>
+
+<h3>4.4 Hot-Switch Protocol</h3>
+<p>GrahmOS enables real-time switching between AR and VR modes without application restart or scene graph teardown. The hot-switch protocol:</p>
+<ol>
+  <li>Captures a snapshot of the current scene graph state (spatial anchors, object positions, interaction state)</li>
+  <li>Transitions the rendering pipeline to the target modality</li>
+  <li>Restores the scene state in the new modality context</li>
+  <li>Broadcasts the modality change across the M2M mesh for multi-device synchronization</li>
+</ol>
+
+<pre><code>// Hot-switch: AR → VR transition
+pub async fn switch_modality(
+    runtime: &mut GrahmRuntime,
+    target: RenderModality,
+) -> Result&lt;()&gt; {
+    let scene = runtime.scene_graph.read().await;
+    let snapshot = scene.capture_state(); // Zero-alloc snapshot
+
+    runtime.render_mode = target;
+    runtime.render_mode.restore_state(snapshot)?;
+
+    // Notify all mesh nodes of the modality change
+    runtime.m2m_mesh.broadcast(MeshEvent::ModalitySwitch {
+        new_mode: runtime.render_mode.id(),
+        timestamp: Instant::now(),
+    }).await
+}
+</code></pre>
+
+<!-- 5. GrahmOS RUST KERNEL -->
+<h2 id="s5">5. GrahmOS Rust Kernel</h2>
+
+<h3>5.1 Design Philosophy</h3>
+<p>The GrahmOS kernel is written entirely in Rust to leverage the language's guarantees around memory safety, thread safety, and zero-cost abstractions. Unlike general-purpose kernels, GrahmOS is optimized specifically for the workload patterns of spatial computing: high-frequency sensor input, real-time rendering deadlines, and multi-device coordination.</p>
+
+<h3>5.2 Real-Time Scheduler</h3>
+<p>The kernel implements a hybrid scheduler combining:</p>
+<ul>
+  <li><strong>Earliest Deadline First (EDF)</strong> for render pipeline tasks — ensures frame deadlines are always met</li>
+  <li><strong>Rate Monotonic Scheduling (RMS)</strong> for sensor sampling — guarantees periodic tasks run at their required frequencies</li>
+  <li><strong>Work-stealing queues</strong> for background tasks — efficient utilization of idle compute cycles</li>
+</ul>
+
+<h3>5.3 Memory Management</h3>
+<p>GrahmOS uses a capability-based memory model where each subsystem receives a bounded allocation arena at startup. There is no global heap allocator in the critical path — all frame-scoped allocations use per-thread bump allocators that are reset at frame boundaries.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Memory Region</th>
+      <th>Size</th>
+      <th>Allocation Strategy</th>
+      <th>Lifetime</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Frame Arena</td><td>64 MB</td><td>Bump allocator</td><td>Single frame</td></tr>
+    <tr><td>Scene Heap</td><td>512 MB</td><td>Slab allocator</td><td>Scene lifetime</td></tr>
+    <tr><td>DMA Buffers</td><td>256 MB</td><td>Ring buffer</td><td>Static</td></tr>
+    <tr><td>Telemetry Pool</td><td>32 MB</td><td>Lock-free pool</td><td>Rolling window</td></tr>
+    <tr><td>Secure Enclave</td><td>16 MB</td><td>Isolated allocator</td><td>Session</td></tr>
+  </tbody>
+</table>
+
+<h3>5.4 Capability System</h3>
+<p>Access to hardware resources, memory regions, and system services is controlled through a capability-based security model. Each process or node receives a set of capabilities at creation time, and the kernel enforces that all resource access goes through valid capability tokens. This prevents privilege escalation and provides fine-grained access control without the overhead of traditional permission checking.</p>
+
+<!-- 6. M2M COMMUNICATION -->
+<h2 id="s6">6. Machine-to-Machine (M2M) Communication</h2>
+
+<h3>6.1 Node Mesh Architecture</h3>
+<p>The M2M layer implements a decentralized mesh topology where each hardware subsystem runs as an independent Rust node. Nodes communicate through typed message channels with the following properties:</p>
+<ul>
+  <li><strong>Zero-copy transfer:</strong> Messages are written to DMA-mapped shared memory and consumed in place by receiving nodes.</li>
+  <li><strong>Type safety:</strong> Message schemas are defined in Rust and validated at compile time. Runtime deserialization is unnecessary.</li>
+  <li><strong>Automatic discovery:</strong> Nodes register with the mesh controller at startup and are automatically integrated into the communication topology.</li>
+  <li><strong>Fault tolerance:</strong> If a node fails, the mesh controller reroutes messages and notifies dependent nodes within 500μs.</li>
+</ul>
+
+<h3>6.2 Node Types</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Node</th>
+      <th>Function</th>
+      <th>Message Types</th>
+      <th>Latency Budget</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Sensor Array</td><td>IMU, LiDAR, camera ingestion</td><td>SensorData, RawFrame</td><td>200μs</td></tr>
+    <tr><td>Fusion Node</td><td>Multi-sensor Kalman filtering</td><td>FusedFrame, PoseEstimate</td><td>500μs</td></tr>
+    <tr><td>Compute Node</td><td>Spatial processing, SLAM</td><td>SpatialMap, AnchorUpdate</td><td>1ms</td></tr>
+    <tr><td>Render Node</td><td>Frame composition, submission</td><td>RenderCommand, FrameComplete</td><td>4ms</td></tr>
+    <tr><td>Mesh Controller</td><td>Node orchestration, health</td><td>HeartBeat, RouteUpdate</td><td>100μs</td></tr>
+    <tr><td>Secure Enclave</td><td>Crypto, key management</td><td>SignRequest, VerifyResult</td><td>1ms</td></tr>
+    <tr><td>DMA I/O Bus</td><td>Zero-copy memory transfer</td><td>DmaTransfer, BufferReady</td><td>50ns</td></tr>
+    <tr><td>Display Driver</td><td>AR/VR display output</td><td>ScanoutBuffer, VSync</td><td>200μs</td></tr>
+  </tbody>
+</table>
+
+<h3>6.3 Message Protocol</h3>
+<pre><code>/// M2M message envelope — zero-copy, type-safe
+#[repr(C)]
+pub struct MeshMessage&lt;T: Message&gt; {
+    header: MessageHeader,  // 32 bytes: source, dest, seq, timestamp
+    payload: T,             // Inline payload — no heap allocation
+    checksum: u32,          // CRC32 for integrity verification
+}
+
+/// DMA ring buffer for zero-copy node communication
+pub struct DmaRingBuffer {
+    base: *mut u8,          // DMA-mapped memory base address
+    size: usize,            // Total buffer size (power of 2)
+    write_idx: AtomicU64,   // Producer write cursor
+    read_idx: AtomicU64,    // Consumer read cursor
+}
+
+impl DmaRingBuffer {
+    /// Claim a slot for writing — wait-free under normal load
+    pub fn claim_slot(&self, size: usize) -> Result&lt;BufferSlot&gt; {
+        let idx = self.write_idx.fetch_add(size as u64, Ordering::AcqRel);
+        let offset = (idx as usize) & (self.size - 1);
+        Ok(BufferSlot { ptr: unsafe { self.base.add(offset) }, len: size })
+    }
+}
+</code></pre>
+
+<!-- 7. HARDWARE ABSTRACTION LAYER -->
+<h2 id="s7">7. Hardware Abstraction Layer</h2>
+
+<h3>7.1 Design Goals</h3>
+<p>The HAL provides a uniform interface to heterogeneous hardware components, allowing the upper layers of the stack to be hardware-agnostic while still achieving near-bare-metal performance through:</p>
+<ul>
+  <li><strong>Trait-based abstraction:</strong> Hardware capabilities are expressed as Rust traits, enabling compile-time polymorphism without virtual dispatch overhead.</li>
+  <li><strong>Direct DMA access:</strong> Sensor data and render buffers bypass the kernel's memory management for zero-copy transfer.</li>
+  <li><strong>Interrupt coalescing:</strong> High-frequency sensor interrupts are batched to reduce context switch overhead while maintaining temporal fidelity.</li>
+  <li><strong>Power-aware scheduling:</strong> The HAL monitors thermal and power states to dynamically adjust processing loads.</li>
+</ul>
+
+<h3>7.2 Supported Hardware Interfaces</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Interface</th>
+      <th>Protocol</th>
+      <th>Max Throughput</th>
+      <th>Use Case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Camera Array</td><td>MIPI CSI-2</td><td>6 Gbps / lane</td><td>Stereo pass-through, SLAM</td></tr>
+    <tr><td>LiDAR</td><td>SPI + DMA</td><td>500 Mbps</td><td>Depth mapping, occlusion</td></tr>
+    <tr><td>IMU</td><td>I2C / SPI</td><td>8 KHz sample rate</td><td>Head tracking, pose estimation</td></tr>
+    <tr><td>Eye Tracker</td><td>USB 3.0</td><td>120 Hz</td><td>Foveated rendering</td></tr>
+    <tr><td>Display</td><td>DisplayPort / MIPI DSI</td><td>32 Gbps</td><td>AR/VR output</td></tr>
+    <tr><td>GPU Compute</td><td>PCIe 4.0</td><td>32 GB/s</td><td>Render, spatial compute</td></tr>
+    <tr><td>Network</td><td>Wi-Fi 6E / UWB</td><td>2.4 Gbps</td><td>Multi-device mesh sync</td></tr>
+    <tr><td>Secure Element</td><td>ISO 7816</td><td>N/A</td><td>Key storage, attestation</td></tr>
+  </tbody>
+</table>
+
+<!-- 8. SENSOR FUSION -->
+<h2 id="s8">8. Sensor Fusion Pipeline</h2>
+
+<h3>8.1 Multi-Sensor Architecture</h3>
+<p>The sensor fusion pipeline combines data from multiple heterogeneous sensors into a coherent spatial understanding of the environment. The pipeline operates in three stages:</p>
+
+<h4>Stage 1: Temporal Alignment</h4>
+<p>Raw sensor data arrives at different rates (IMU at 8KHz, cameras at 90Hz, LiDAR at 30Hz). The temporal alignment stage timestamps and interpolates readings to a common timebase using hardware-synchronized clocks.</p>
+
+<h4>Stage 2: Kalman Filtering</h4>
+<p>An Extended Kalman Filter (EKF) fuses aligned sensor data into a unified state estimate comprising 6DoF pose (position + orientation), velocity, and acceleration. The filter maintains a running covariance matrix for uncertainty quantification.</p>
+
+<h4>Stage 3: Spatial Mapping</h4>
+<p>Fused pose data is combined with depth information (from stereo cameras and LiDAR) to build and maintain a real-time 3D map of the environment. This map drives AR occlusion, VR guardian boundaries, and spatial anchor persistence.</p>
+
+<pre><code>pub struct FusionPipeline {
+    temporal: TemporalAligner,
+    ekf: ExtendedKalmanFilter&lt;State15&gt;,  // 15-state EKF: pos, vel, acc, orient, gyro_bias
+    mapper: SpatialMapper,
+}
+
+impl FusionPipeline {
+    pub fn process(&mut self, inputs: &[SensorReading]) -> FusedState {
+        let aligned = self.temporal.align(inputs);
+        let state = self.ekf.predict_and_update(&aligned);
+        let map_update = self.mapper.integrate(state, &aligned.depth);
+        FusedState { pose: state.pose(), map: map_update, confidence: state.covariance_norm() }
+    }
+}
+</code></pre>
+
+<!-- 9. SECURITY -->
+<h2 id="s9">9. Security Architecture</h2>
+
+<h3>9.1 Threat Model</h3>
+<p>GrahmOS is designed for deployment in enterprise environments where security requirements include protection against physical device tampering, network-based attacks, and unauthorized data exfiltration. The security architecture addresses:</p>
+<ul>
+  <li><strong>Device integrity:</strong> Secure boot chain with hardware root of trust ensures only signed firmware executes on the device.</li>
+  <li><strong>Data protection:</strong> All telemetry, scene data, and user information is encrypted at rest and in transit using AES-256-GCM.</li>
+  <li><strong>Access control:</strong> Capability-based security model prevents privilege escalation and enforces least-privilege access.</li>
+  <li><strong>Audit trail:</strong> Tamper-evident logging of all security-relevant events for compliance and forensic analysis.</li>
+</ul>
+
+<h3>9.2 Secure Boot Chain</h3>
+<ol>
+  <li>Hardware root of trust verifies first-stage bootloader signature</li>
+  <li>Bootloader verifies GrahmOS kernel image hash against HSM-stored reference</li>
+  <li>Kernel verifies all loaded modules and drivers before execution</li>
+  <li>Runtime capability tokens are derived from the verified boot state</li>
+</ol>
+
+<h3>9.3 Encryption</h3>
+<table>
+  <thead>
+    <tr><th>Data Class</th><th>At Rest</th><th>In Transit</th><th>Key Management</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Scene Data</td><td>AES-256-GCM</td><td>TLS 1.3</td><td>HSM-derived keys</td></tr>
+    <tr><td>Telemetry</td><td>AES-256-GCM</td><td>TLS 1.3 + mTLS</td><td>Rotating session keys</td></tr>
+    <tr><td>User Credentials</td><td>Argon2id hash</td><td>TLS 1.3</td><td>HSM key wrapping</td></tr>
+    <tr><td>Firmware Updates</td><td>Ed25519 signed</td><td>TLS 1.3</td><td>Offline signing key</td></tr>
+    <tr><td>M2M Messages</td><td>N/A (volatile)</td><td>ChaCha20-Poly1305</td><td>Per-session ECDH</td></tr>
+  </tbody>
+</table>
+
+<!-- 10. SCENE GRAPH SDK -->
+<h2 id="s10">10. Scene Graph SDK</h2>
+
+<h3>10.1 Developer API</h3>
+<p>The Scene Graph SDK provides a declarative interface for building spatial applications. Developers compose scenes using typed nodes, attach behaviors, and let the runtime handle modality-specific rendering.</p>
+
+<pre><code>use grahmos_sdk::{Scene, Node, Anchor, Material};
+
+fn main() -> Result&lt;()&gt; {
+    let mut scene = Scene::new();
+
+    // Create a spatial-anchored 3D model
+    let model = Node::mesh("assets/turbine.glb")
+        .anchor(Anchor::world(lat: 42.281, lon: -85.964, alt: 280.0))
+        .material(Material::pbr()
+            .roughness(0.4)
+            .metallic(0.8))
+        .interactive(true)
+        .build()?;
+
+    scene.add(model);
+
+    // Attach real-time data binding
+    scene.bind("turbine_rpm", DataSource::mqtt("factory/turbine/001/rpm"));
+
+    // Launch — works in both AR and VR mode
+    grahmos_sdk::run(scene)
+}
+</code></pre>
+
+<h3>10.2 Asset Pipeline</h3>
+<p>The SDK includes a cross-platform asset pipeline that accepts standard 3D formats (glTF, FBX, USD) and optimizes them for real-time rendering. The pipeline performs:</p>
+<ul>
+  <li>Mesh optimization (LOD generation, triangle reduction)</li>
+  <li>Texture compression (BC7, ASTC) with platform-specific variants</li>
+  <li>Material conversion to GrahmOS PBR shading model</li>
+  <li>Spatial metadata embedding for anchor and occlusion hints</li>
+</ul>
+
+<!-- 11. PERFORMANCE SPECIFICATIONS -->
+<h2 id="s11">11. Performance Specifications</h2>
+
+<table>
+  <thead>
+    <tr><th>Metric</th><th>Target</th><th>Measured (Dev Hardware)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Frame Rate</td><td>120 Hz sustained</td><td>118-120 Hz</td></tr>
+    <tr><td>Motion-to-Photon Latency</td><td>&lt;20ms</td><td>16.4ms</td></tr>
+    <tr><td>M2M Round-Trip</td><td>&lt;2ms</td><td>1.7ms</td></tr>
+    <tr><td>Sensor Fusion Cycle</td><td>&lt;2ms</td><td>1.4ms</td></tr>
+    <tr><td>AR Overlay Latency</td><td>&lt;5ms</td><td>3.8ms</td></tr>
+    <tr><td>VR Render Time</td><td>&lt;8ms</td><td>6.9ms</td></tr>
+    <tr><td>Mode Switch Time</td><td>&lt;100ms</td><td>72ms</td></tr>
+    <tr><td>DMA Transfer Rate</td><td>12 GB/s</td><td>11.8 GB/s</td></tr>
+    <tr><td>Interrupt Jitter</td><td>&lt;50ns</td><td>38ns (p99)</td></tr>
+    <tr><td>Mesh Node Capacity</td><td>256 nodes</td><td>256 nodes (verified)</td></tr>
+    <tr><td>Scene Graph Objects</td><td>100K concurrent</td><td>95K @ 120Hz</td></tr>
+    <tr><td>Power Consumption</td><td>&lt;15W sustained</td><td>13.2W</td></tr>
+  </tbody>
+</table>
+
+<!-- 12. DEPLOYMENT ARCHITECTURE -->
+<h2 id="s12">12. Deployment Architecture</h2>
+
+<h3>12.1 Enterprise Deployment Model</h3>
+<p>GrahmOS deployments follow a hub-and-spoke model where a central management server coordinates a fleet of edge devices:</p>
+
+<div class="diagram">
+<pre><code>
+                    ┌──────────────────┐
+                    │  Fleet Manager   │
+                    │  (Cloud/On-Prem) │
+                    └────────┬─────────┘
+                             │
+              ┌──────────────┼──────────────┐
+              │              │              │
+        ┌─────▼─────┐ ┌─────▼─────┐ ┌─────▼─────┐
+        │  Site A    │ │  Site B    │ │  Site C    │
+        │  Gateway   │ │  Gateway   │ │  Gateway   │
+        └─────┬──────┘ └─────┬──────┘ └─────┬──────┘
+              │              │              │
+         ┌────┼────┐    ┌────┼────┐    ┌────┼────┐
+         │    │    │    │    │    │    │    │    │
+        D1   D2   D3  D4   D5   D6  D7   D8   D9
+        GrahmOS Devices (AR/VR headsets, edge nodes)
+</code></pre>
+</div>
+
+<h3>12.2 Fleet Management</h3>
+<ul>
+  <li><strong>OTA Updates:</strong> Signed firmware and application updates deployed via the fleet manager with automatic rollback on failure.</li>
+  <li><strong>Device Monitoring:</strong> Real-time health telemetry (thermal, battery, performance) aggregated at the fleet level.</li>
+  <li><strong>Configuration Management:</strong> Centralized policy distribution for security settings, network configuration, and application permissions.</li>
+  <li><strong>Analytics:</strong> Usage telemetry and performance metrics for capacity planning and optimization.</li>
+</ul>
+
+<!-- 13. DEVELOPMENT ROADMAP -->
+<h2 id="s13">13. Development Roadmap</h2>
+
+<table>
+  <thead>
+    <tr><th>Phase</th><th>Timeline</th><th>Deliverables</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Foundation</td><td>Q1 2025</td>
+      <td>Rust kernel bootstrap, M2M protocol v1, HAL, sensor fusion</td>
+      <td>✓ Complete</td>
+    </tr>
+    <tr>
+      <td>Core Runtime</td><td>Q2 2025</td>
+      <td>Dual-modality scene graph, AR/VR render pipelines, zero-copy IPC</td>
+      <td>✓ Complete</td>
+    </tr>
+    <tr>
+      <td>Integration</td><td>Q3 2025</td>
+      <td>Spatial compute shaders, DMA I/O, secure enclave, mesh sync</td>
+      <td>✓ Complete</td>
+    </tr>
+    <tr>
+      <td>Developer SDK</td><td>Q4 2025</td>
+      <td>Scene Graph SDK beta, asset pipeline, docs, reference apps</td>
+      <td>● In Progress</td>
+    </tr>
+    <tr>
+      <td>Enterprise Pilot</td><td>Q1 2026</td>
+      <td>Enterprise tooling, fleet dashboard, compliance, pilot onboarding</td>
+      <td>○ Planned</td>
+    </tr>
+    <tr>
+      <td>General Availability</td><td>Q2 2026</td>
+      <td>Production hardening, certification, ecosystem, public SDK</td>
+      <td>○ Planned</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 14. ENTERPRISE PILOT PROGRAM -->
+<h2 id="s14">14. Enterprise Pilot Program</h2>
+
+<h3>14.1 Program Structure</h3>
+<p>The GrahmOS Enterprise Pilot Program provides qualified organizations with early access to the platform, dedicated engineering support, and direct influence on the product roadmap. The pilot engagement includes:</p>
+
+<ul>
+  <li><strong>Discovery Phase (2 weeks):</strong> Requirements gathering, use case assessment, and environment analysis.</li>
+  <li><strong>Integration Phase (4 weeks):</strong> Hardware provisioning, GrahmOS deployment, and application development.</li>
+  <li><strong>Evaluation Phase (6 weeks):</strong> Production usage with real workloads, performance measurement, and feedback collection.</li>
+  <li><strong>Transition Phase (2 weeks):</strong> Post-pilot review, production planning, and commercial terms discussion.</li>
+</ul>
+
+<h3>14.2 Pilot Deliverables</h3>
+<ul>
+  <li>Pre-configured GrahmOS development hardware</li>
+  <li>Scene Graph SDK with enterprise license</li>
+  <li>Dedicated engineering support channel</li>
+  <li>Custom integration for one primary use case</li>
+  <li>Performance benchmarking report</li>
+  <li>Production deployment recommendation</li>
+</ul>
+
+<h3>14.3 Eligible Use Cases</h3>
+<ul>
+  <li><strong>Training & Simulation:</strong> Immersive training environments for industrial, medical, or military applications.</li>
+  <li><strong>Design & Prototyping:</strong> Spatial visualization and collaborative review of CAD/BIM models.</li>
+  <li><strong>Remote Operations:</strong> AR-assisted maintenance, inspection, and remote expert guidance.</li>
+  <li><strong>Spatial Collaboration:</strong> Multi-user virtual workspaces for distributed teams.</li>
+</ul>
+
+<div class="callout green">
+  <strong>Request a Pilot</strong>
+  To apply for the Enterprise Pilot Program, submit a request through our website or contact us directly at <strong>support@GrahmOS.com</strong>.
+</div>
+
+<!-- 15. APPENDICES -->
+<h2 id="s15">15. Appendices</h2>
+
+<h3>Appendix A: Glossary</h3>
+<table>
+  <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+  <tbody>
+    <tr><td>6DoF</td><td>Six Degrees of Freedom — position (x, y, z) and orientation (pitch, yaw, roll)</td></tr>
+    <tr><td>DMA</td><td>Direct Memory Access — hardware mechanism for memory transfer without CPU involvement</td></tr>
+    <tr><td>EKF</td><td>Extended Kalman Filter — nonlinear state estimation algorithm for sensor fusion</td></tr>
+    <tr><td>Foveated Rendering</td><td>Variable-rate rendering driven by eye-tracking to reduce GPU workload</td></tr>
+    <tr><td>HAL</td><td>Hardware Abstraction Layer — uniform interface to heterogeneous hardware</td></tr>
+    <tr><td>HSM</td><td>Hardware Security Module — dedicated cryptographic processing and key storage</td></tr>
+    <tr><td>IPC</td><td>Inter-Process Communication — message passing between software components</td></tr>
+    <tr><td>M2M</td><td>Machine-to-Machine — direct communication between hardware subsystems</td></tr>
+    <tr><td>SLAM</td><td>Simultaneous Localization and Mapping — real-time position tracking and environment reconstruction</td></tr>
+    <tr><td>WGSL</td><td>WebGPU Shading Language — shader language used for GPU compute</td></tr>
+  </tbody>
+</table>
+
+<h3>Appendix B: Minimum Hardware Requirements</h3>
+<table>
+  <thead><tr><th>Component</th><th>Specification</th></tr></thead>
+  <tbody>
+    <tr><td>CPU</td><td>ARM Cortex-A78 or equivalent, 8+ cores</td></tr>
+    <tr><td>GPU</td><td>Vulkan 1.3 compatible, 4+ TFLOPS</td></tr>
+    <tr><td>RAM</td><td>12 GB LPDDR5</td></tr>
+    <tr><td>Storage</td><td>128 GB UFS 3.1</td></tr>
+    <tr><td>Display</td><td>Dual panel, 2160×2160 per eye, 120Hz</td></tr>
+    <tr><td>Tracking</td><td>6DoF inside-out, stereo cameras + IMU</td></tr>
+    <tr><td>Connectivity</td><td>Wi-Fi 6E, Bluetooth 5.3, UWB</td></tr>
+    <tr><td>Security</td><td>Hardware secure element (SE050 or equivalent)</td></tr>
+  </tbody>
+</table>
+
+<h3>Appendix C: Compliance</h3>
+<ul>
+  <li>SOC 2 Type II (in progress, targeting Q2 2026)</li>
+  <li>ISO 27001 (planned)</li>
+  <li>GDPR-compliant data handling</li>
+  <li>NIST Cybersecurity Framework alignment</li>
+</ul>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <p>&copy; 2026 Allendale AR/VR Platform &mdash; Powered by GrahmOS. All rights reserved.</p>
+  <p>For questions or additional information, contact <strong>support@GrahmOS.com</strong></p>
+  <p>This document is confidential and intended for authorized recipients only.</p>
+</div>
+
+</body>
+</html>
