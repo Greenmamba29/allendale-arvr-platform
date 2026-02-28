@@ -19,8 +19,8 @@ export default function ContactSection() {
           </p>
 
           {/* Contact Card */}
-          <div className="glass-card p-8 sm:p-10 lg:p-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+          <div className="glass-card p-6 sm:p-10 lg:p-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               {/* Email */}
               <div className="text-center sm:text-left">
                 <div className="w-12 h-12 rounded-xl bg-primary-500/10 border border-primary-500/20 flex items-center justify-center text-primary-400 mx-auto sm:mx-0 mb-4">
@@ -61,22 +61,22 @@ export default function ContactSection() {
             <div className="h-px bg-dark-700/50 my-8" />
 
             {/* Quick contact CTA */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
               <a
                 href="mailto:support@GrahmOS.com"
-                className="btn-primary w-full sm:w-auto"
+                className="btn-primary w-full sm:w-auto text-sm sm:text-base"
               >
-                <svg className="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-5 h-5 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                Email support@GrahmOS.com
+                <span className="truncate">Email support@GrahmOS.com</span>
               </a>
               <a
                 href="/allendale-arvr-technical-brief.html"
                 download
-                className="btn-secondary w-full sm:w-auto"
+                className="btn-secondary w-full sm:w-auto text-sm sm:text-base"
               >
-                <svg className="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-5 h-5 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
                 Download Technical Brief

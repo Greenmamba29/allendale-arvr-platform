@@ -66,10 +66,10 @@ export default function HardwareSection() {
         <div className="glass-card p-6 sm:p-8 mb-8">
           <h3 className="text-lg font-semibold text-white mb-6">M2M Node Topology</h3>
 
-          {/* Desktop Diagram */}
-          <div className="hidden md:block relative" style={{ height: '340px' }}>
+          {/* Desktop/Tablet Diagram */}
+          <div className="hidden md:block relative" style={{ height: '340px' }} aria-label="M2M node topology diagram showing interconnected hardware nodes">
             {/* Connection Lines SVG */}
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ zIndex: 0 }}>
+            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ zIndex: 0 }} aria-hidden="true">
               {connections.map(([from, to], i) => {
                 const fromNode = m2mNodes.find(n => n.id === from)!;
                 const toNode = m2mNodes.find(n => n.id === to)!;
@@ -116,25 +116,26 @@ export default function HardwareSection() {
                   zIndex: 10,
                 }}
               >
-                <div className="bg-dark-800/80 backdrop-blur-sm border border-dark-600/50 rounded-xl p-3 hover:border-primary-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/10">
-                  <div className="flex items-center gap-2 mb-1">
+                <div className="bg-dark-800/80 backdrop-blur-sm border border-dark-600/50 rounded-xl p-2 md:p-3 hover:border-primary-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/10">
+                  <div className="flex items-center gap-1.5 md:gap-2 mb-1">
                     <div
-                      className="w-2.5 h-2.5 rounded-full bg-accent-400 flex-shrink-0"
+                      className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-accent-400 flex-shrink-0"
                       style={{
                         animation: `nodeGlow 2s ease-in-out infinite`,
                         animationDelay: `${i * 200}ms`,
                       }}
+                      aria-hidden="true"
                     />
-                    <span className="text-xs font-semibold text-white truncate">{node.label}</span>
+                    <span className="text-[10px] md:text-xs font-semibold text-white truncate">{node.label}</span>
                   </div>
-                  <span className="text-[10px] text-dark-500 font-mono">{node.desc}</span>
+                  <span className="text-[9px] md:text-[10px] text-dark-500 font-mono">{node.desc}</span>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Mobile: List View */}
-          <div className="md:hidden grid grid-cols-2 gap-3">
+          {/* Mobile: Grid View */}
+          <div className="md:hidden grid grid-cols-2 gap-2 sm:gap-3">
             {m2mNodes.map((node, i) => (
               <div
                 key={node.id}
@@ -147,6 +148,7 @@ export default function HardwareSection() {
                   <div
                     className="w-2 h-2 rounded-full bg-accent-400 flex-shrink-0"
                     style={{ animation: `nodeGlow 2s ease-in-out infinite`, animationDelay: `${i * 200}ms` }}
+                    aria-hidden="true"
                   />
                   <span className="text-xs font-semibold text-white">{node.label}</span>
                 </div>
@@ -247,17 +249,17 @@ impl DualModalityPipeline {
         </div>
 
         {/* Hardware Specs */}
-        <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="mt-6 sm:mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           {[
             { label: 'M2M Latency', value: '<1.8ms', desc: 'Node-to-node round trip' },
             { label: 'DMA Throughput', value: '12 GB/s', desc: 'Zero-copy transfer rate' },
             { label: 'Mesh Nodes', value: '256 max', desc: 'Per deployment cluster' },
             { label: 'Interrupt Jitter', value: '<50ns', desc: 'Deterministic response' },
           ].map((spec) => (
-            <div key={spec.label} className="glass-card p-4 text-center">
-              <div className="text-xl sm:text-2xl font-bold gradient-text mb-1">{spec.value}</div>
-              <div className="text-sm font-medium text-white mb-0.5">{spec.label}</div>
-              <div className="text-xs text-dark-500">{spec.desc}</div>
+            <div key={spec.label} className="glass-card p-3 sm:p-4 text-center">
+              <div className="text-lg sm:text-xl md:text-2xl font-bold gradient-text mb-1">{spec.value}</div>
+              <div className="text-xs sm:text-sm font-medium text-white mb-0.5">{spec.label}</div>
+              <div className="text-[10px] sm:text-xs text-dark-500">{spec.desc}</div>
             </div>
           ))}
         </div>

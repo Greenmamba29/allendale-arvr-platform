@@ -84,8 +84,8 @@ export default function ArchitectureSection() {
             {/* Right: Data Flow */}
             <div>
               <h3 className="text-lg font-semibold text-white mb-6">Dual-Modality Data Flow</h3>
-              <div className="code-block text-xs sm:text-sm" role="img" aria-label="Architecture diagram showing data flow from Application Layer through AR and VR apps, unified scene graph, rendering pipeline, GrahmOS Rust kernel, down to the hardware and M2M layer">
-                <pre className="text-dark-300" aria-hidden="true">
+              <div className="code-block text-[10px] sm:text-xs md:text-sm" role="img" aria-label="Architecture diagram showing data flow from Application Layer through AR and VR apps, unified scene graph, rendering pipeline, GrahmOS Rust kernel, down to the hardware and M2M layer">
+                <pre className="text-dark-300 whitespace-pre overflow-x-auto" aria-hidden="true">
                   <code>{`┌──────────────────────────────┐
 │     Application Layer        │
 │  ┌─────────┐  ┌───────────┐  │
@@ -121,17 +121,17 @@ export default function ArchitectureSection() {
 └──────────────────────────────┘`}</code>
                 </pre>
               </div>
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="bg-dark-800/50 rounded-xl p-3 border border-dark-700/30">
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="bg-dark-800/50 rounded-xl p-3 sm:p-4 border border-dark-700/30">
                   <div className="text-xs font-semibold text-primary-400 mb-1">AR Mode</div>
-                  <div className="text-xs text-dark-400">
+                  <div className="text-xs text-dark-400 leading-relaxed">
                     Pass-through camera feed with spatial anchored overlays. Real-world
                     occlusion and lighting estimation.
                   </div>
                 </div>
-                <div className="bg-dark-800/50 rounded-xl p-3 border border-dark-700/30">
+                <div className="bg-dark-800/50 rounded-xl p-3 sm:p-4 border border-dark-700/30">
                   <div className="text-xs font-semibold text-accent-400 mb-1">VR Mode</div>
-                  <div className="text-xs text-dark-400">
+                  <div className="text-xs text-dark-400 leading-relaxed">
                     Full environment immersion with 6DoF tracking. Foveated rendering
                     and adaptive quality scaling.
                   </div>

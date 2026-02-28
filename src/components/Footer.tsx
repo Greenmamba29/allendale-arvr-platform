@@ -11,11 +11,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-dark-950 border-t border-dark-800/50">
-      <div className="section-container py-12 sm:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+    <footer className="bg-dark-950 border-t border-dark-800/50" role="contentinfo">
+      <div className="section-container py-10 sm:py-12 lg:py-16">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
+          <div className="col-span-2 lg:col-span-1">
             <button
               onClick={scrollToTop}
               aria-label="Go to top"
